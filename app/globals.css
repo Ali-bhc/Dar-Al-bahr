@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* Palette: terracotta #9a5333, deep brown #33241c, cream #f7f0e5, muted beige #e7d9c4 */
+:root {
+  color-scheme: light;
+  --background: #f7f0e5;
+  --foreground: #33241c;
+  --card: #fbf7f0;
+  --card-foreground: #33241c;
+  --popover: #fbf7f0;
+  --popover-foreground: #33241c;
+  --primary: #9a5333;
+  --primary-foreground: #f7f0e5;
+  --secondary: #e7d9c4;
+  --secondary-foreground: #33241c;
+  --muted: #efe4d4;
+  --muted-foreground: #6e5a4b;
+  --accent: #e7d9c4;
+  --accent-foreground: #33241c;
+  --destructive: #9a3324;
+  --border: #dccbb2;
+  --input: #dccbb2;
+  --ring: #9a5333;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle zellige-inspired eight-point star lattice */
+.zellige {
+  background-image:
+    linear-gradient(45deg, transparent 46%, color-mix(in srgb, var(--primary) 9%, transparent) 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, color-mix(in srgb, var(--primary) 9%, transparent) 46% 54%, transparent 54%),
+    linear-gradient(0deg, transparent 47%, color-mix(in srgb, var(--primary) 6%, transparent) 47% 53%, transparent 53%),
+    linear-gradient(90deg, transparent 47%, color-mix(in srgb, var(--primary) 6%, transparent) 47% 53%, transparent 53%);
+  background-size: 44px 44px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--foreground) 55%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
