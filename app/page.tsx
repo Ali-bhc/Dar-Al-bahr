@@ -62,7 +62,7 @@ function Hub({ lang }: { lang: Lang }) {
             <LanguageSwitcher lang={lang} path="/" tone="dark" />
           </div>
           <Image
-            src="/images/brand/emblem-terracotta.png"
+            src="/images/brand/emblem-terracotta.webp"
             alt="Dar Al Bahr emblem"
             width={565}
             height={594}

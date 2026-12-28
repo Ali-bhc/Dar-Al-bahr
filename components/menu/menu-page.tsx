@@ -36,7 +36,7 @@ export function MenuPage({
           >
             <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t('backHome', lang)}</span>
-            <Image src="/images/brand/emblem-terracotta.png" alt="" width={36} height={36} className="size-9 rounded-md" />
+            <Image src="/images/brand/emblem-terracotta.webp" alt="" width={36} height={36} className="size-9 rounded-md" />
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-serif text-lg font-semibold tracking-[0.2em]">DAR AL BAHR</span>
               <span className="text-[10px] font-semibold tracking-[0.3em] opacity-80">

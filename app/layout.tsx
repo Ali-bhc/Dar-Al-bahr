@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description:
     'Dar Al Bahr restaurant in the Medina of Tangier, Morocco. Explore our restaurant and breakfast menus, reserve on WhatsApp, and find us on Google Maps.',
   icons: {
-    icon: '/images/brand/emblem-terracotta.png',
-    apple: '/images/brand/emblem-terracotta.png',
+    icon: '/images/brand/emblem-terracotta.webp',
+    apple: '/images/brand/emblem-terracotta.webp',
   },
 }
 
@@ -26,8 +26,13 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Browser extensions can add attributes to <html> before React hydrates.
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} bg-background`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${cormorant.variable} ${manrope.variable} bg-background`}
+    >
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
